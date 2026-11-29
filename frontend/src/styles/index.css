@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------
+   Theme tokens (RGB channels so Tailwind opacity modifiers work)
+   ------------------------------------------------------------------ */
+@layer base {
+  :root {
+    --color-page: 255 249 240;        /* Warm Ivory  #FFF9F0 */
+    --color-surface: 255 255 255;     /* White */
+    --color-surface-alt: 237 226 209; /* Beige #EDE2D1 */
+    --color-ink: 33 29 27;            /* Charcoal #211D1B */
+    --color-ink-muted: 98 88 82;
+    --color-line: 222 208 188;
+    --color-accent: 100 30 43;        /* Maroon */
+    color-scheme: light;
+  }
+
+  .dark {
+    --color-page: 22 18 17;
+    --color-surface: 33 29 27;        /* Charcoal */
+    --color-surface-alt: 44 37 34;
+    --color-ink: 246 238 226;
+    --color-ink-muted: 190 176 160;
+    --color-line: 66 56 51;
+    --color-accent: 219 187 107;      /* Gold reads better on dark */
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-semibold tracking-tight text-ink;
+  }
+
+  ::selection {
+    @apply bg-gold-200 text-maroon-800;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-gold-400 ring-offset-2 ring-offset-page;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Reusable component classes
+   ------------------------------------------------------------------ */
+@layer components {
+  .section {
+    @apply py-20 sm:py-24 lg:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-luxe text-gold-600 dark:text-gold-300;
+  }
+
+  .card {
+    @apply rounded-3xl border border-line/70 bg-surface shadow-soft;
+  }
+
+  .form-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+
+  .form-control {
+    @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-[0.95rem] text-ink
+      placeholder:text-ink-muted/60 transition-colors duration-200
+      focus:border-gold-400 focus:outline-none focus:ring-2 focus:ring-gold-300/40;
+  }
+
+  .form-control[aria-invalid='true'] {
+    @apply border-red-500/80 focus:border-red-500 focus:ring-red-400/30;
+  }
+
+  .form-error {
+    @apply mt-1.5 text-xs font-medium text-red-600 dark:text-red-400;
+  }
+
+  .text-gold-gradient {
+    @apply bg-gold-sheen bg-clip-text text-transparent;
+  }
+}
+
+@layer utilities {
+  .masonry {
+    column-gap: 1.25rem;
+  }
+
+  .masonry > * {
+    break-inside: avoid;
+    margin-bottom: 1.25rem;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+}

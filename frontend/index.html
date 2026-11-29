@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/icons/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#641E2B" />
+    <title>SHUBHARAMBH Events | All Your Services at One Place</title>
+    <meta
+      name="description"
+      content="SHUBHARAMBH Events plans traditional ceremonies, weddings, poojas, corporate and cultural events across India — decoration, catering, staffing and complete coordination, all in one place."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SHUBHARAMBH Events" />
+    <meta property="og:title" content="SHUBHARAMBH Events | All Your Services at One Place" />
+    <meta
+      property="og:description"
+      content="Every celebration deserves a grand beginning. Premium, end-to-end event management for every occasion."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="preconnect" href="https://images.pexels.com" />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+
+    <!-- Apply the saved theme before first paint to avoid a light/dark flash. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('shubharambh-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Please enable JavaScript to view the SHUBHARAMBH Events website.</noscript>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
